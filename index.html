@@ -533,6 +533,7 @@ body.phone .qb{padding:4px 12px}body.phone #qText,body.phone #qText.lng{font-siz
 <script src="qs33.js"></script>
 <script src="qs34.js"></script>
 <script src="qs35.js"></script>
+<script src="qs36.js"></script>
 <script src="snd.js"></script>
 <script src="qr.js"></script>
 <script>
@@ -1084,7 +1085,7 @@ function drawQ(){if(cur.kind==='b')return drawBid();const h=G.teams[cur.team],u=
  if(u.hint)clue+=`<div><span class="hint">تلميح: ${esc(cur.h)}</span></div>`;
  $('#clue').innerHTML=clue;
  if(cur.map)mapLabel();
- const an=$('#ans');an.hidden=!cur.rev;an.textContent=(cur.mime?(cur.mime.t==='مثل شعبي'?'المثل: ':'الكلمة: '):'الإجابة: ')+cur.a;
+ const an=$('#ans');an.hidden=!cur.rev;an.textContent=(cur.mime?(cur.mime.t.startsWith('مسلسل')?'المسلسل: ':'الكلمة: '):'الإجابة: ')+cur.a;
  $('#msg').textContent=cur.msg||'';
  $('#acts').innerHTML=dn?`<button class="ab nx" type="button" data-a="next">${cur.kind==='c'&&dn===3?'السؤال التالي':cur.kind==='c'&&dn===2&&!G.path?'سؤال قلعة جديد':'متابعة'}</button>`
   :cur.mime?`<button class="ab ok" type="button" data-a="ok">إجابة صحيحة</button>${G.path?'':'<button class="ab tr" type="button" data-a="tr">انتقال للفريق الآخر</button>'}${tmBtn()}<button class="ab nx mini" type="button" data-a="nw" title="لو الكلمة مكررة أو معروفة">تغيير الكلمة</button><button class="ab rv mini" type="button" data-a="rv">${cur.rev?'إخفاء الكلمة':'إظهار الكلمة'}</button><button class="ab no mini" type="button" data-a="no">${G.path?'ما عرفوها':'لم يعرفها أحد'}</button>`
@@ -1152,8 +1153,8 @@ try{qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8']}catch(e){}
 function qrSVG(t){try{const q=qrcode(0,'M');q.addData(t,'Byte');q.make();return q.createSvgTag({cellSize:6,margin:3,scalable:true})}catch(e){return '<p>تعذّر إنشاء الباركود</p>'}}
 function drawMime(){const box=$('#qMime'),m=$('#mapw');if(!cur.mime){box.hidden=true;box.innerHTML='';return}box.hidden=false;const it=cur.mime;
  if(!cur.rev){m.toggleAttribute('hidden',true);
-  cur.qr=cur.qr||qrSVG('🤐 ولا كلمة\n\n'+(it.t==='مثل شعبي'?'المثل: ':'الكلمة: ')+it.w+'\nالنوع: '+it.t+'\n\nمثّلها لفريقك بدون أي كلام!');
-  box.innerHTML=`${cur.done?'':`<div class="mtypes"><b>اختر النوع:</b><button type="button" data-mt="" aria-pressed="${!cur.mty}">عشوائي</button>${MTYPES().map(t=>`<button type="button" data-mt="${esc(t)}" aria-pressed="${cur.mty===t}">${esc(t)}</button>`).join('')}</div>`}<div class="qrw">${cur.qr}</div><div class="mtip"><b>امسح الباركود بكاميرا الجوال</b><span>النوع: ${esc(it.t)}</span><span>ممنوع الكلام والكتابة والإشارة للحروف</span>${qTime()&&!cur.done?`<em id="mCd">${cur.left??qTime()}</em>`:''}</div>`;return}
+  cur.qr=cur.qr||qrSVG('🤐 ولا كلمة\n\n'+(it.t.startsWith('مسلسل')?'المسلسل: ':'الكلمة: ')+it.w+'\nالنوع: '+it.t+(it.y?' ('+it.y+')':'')+'\n\nمثّلها لفريقك بدون أي كلام!');
+  box.innerHTML=`${cur.done?'':`<div class="mtypes"><b>اختر النوع:</b><button type="button" data-mt="" aria-pressed="${!cur.mty}">عشوائي</button>${MTYPES().map(t=>`<button type="button" data-mt="${esc(t)}" aria-pressed="${cur.mty===t}">${esc(t)}</button>`).join('')}</div>`}<div class="qrw">${cur.qr}</div><div class="mtip"><b>امسح الباركود بكاميرا الجوال</b><span>النوع: ${esc(it.t)}</span>${it.y?`<span>سنة ${it.y} · ${it.w.split(' ').length===1?'كلمة وحدة':it.w.split(' ').length===2?'كلمتين':it.w.split(' ').length+' كلمات'}</span>`:''}<span>ممنوع الكلام والكتابة والإشارة للحروف</span>${qTime()&&!cur.done?`<em id="mCd">${cur.left??qTime()}</em>`:''}</div>`;return}
  if(it.m){box.innerHTML='';box.hidden=true;m.toggleAttribute('hidden',false);if(!cur.mapDrawn){cur.mapDrawn=1;cur.map=it.m;drawMap()}}
  else{m.toggleAttribute('hidden',true);box.innerHTML=`<div class="mimg" role="img" aria-label="${esc(it.w)}">${it.e}</div>`}}
 
