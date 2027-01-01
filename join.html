@@ -77,7 +77,7 @@ function got(m){if(m.t==='_sub'){send(V?{t:'ping'}:{t:'hi',take:took});return}
  if(m.ph==='q'&&!m.done){clk=Date.now()+m.left*1000}draw()}
 function bye(t){if(ch)ch.leave();ch=null;code='';V=null;sig='';ls.s('jz-join',null);document.body.className='';$('#v').innerHTML='';$('#sc').hidden=true;$('#out').hidden=true;$('#lg').hidden=false;$('#ti').textContent='حرب الجزر';$('#er').textContent=t||'';$('#code').value='';stat()}
 const ans2=m=>{const z=/^(ما اسم هذه اللغة؟) «(.*)»$/s.exec(m.tx);return z?`${z[1]}<bdi dir="auto">${esc(z[2])}</bdi>`:esc(m.tx)};
-function draw(){const m=V,me=m.me,op=1-me,k=JSON.stringify({...m,seq:0,ep:0,left:0});if(k===sig)return;
+function draw(){const m=V,me=m.me,op=1-me,k=JSON.stringify({...m,id:0,seq:0,ep:0,left:0});if(k===sig)return;
  const ty=document.activeElement&&document.activeElement.id==='a',i0=$('#a');if(i0&&dq===m.q)draft=i0.value;if(dq!==m.q)draft='';dq=m.q;sig=k;
  let h='';const nm=m.nm.map(esc);
  if(m.d!==ID)h=`<div class="card"><h2>الكود مستخدم في جوال ثاني</h2><p>كل فريق له قائد واحد.</p><button class="go" data-x="take">أنا القائد، استخدمه هنا</button></div>`;
