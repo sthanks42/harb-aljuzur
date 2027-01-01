@@ -5,138 +5,69 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="سلطان القميشي">
 <title>ألعاب القعدة</title>
-<meta name="claude:search" content="قائمة ألعاب عربية جماعية على بحر مرسوم متحرك: حرب الجزر، المزايدات، ولا كلمة، خمّن النادي، الخرائط، ولغات العالم. كل لعبة جزيرة أو سفينة تضغطها وتدخل عليها.">
+<meta name="claude:search" content="قائمة ألعاب عربية جماعية بصور ثلاثية الأبعاد واقعية متحركة على طاولة لعب خضراء: حرب الجزر، المزايدات، ولا كلمة، خمّن النادي، الخرائط، ولغات العالم. تضغط اللعبة وتدخل عليها.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* غروب على البحر: سماء خوخية، بحر فيروزي، خشب، وأشرعة قطن */
-:root{color-scheme:light;--sky:#ffc98a;--sky2:#ff9d7c;--sea:#149aa8;--deep:#07526b;--wood:#6a3417;--sail:#fff3d9;--gold:#ffc633;--ink:#3a1c10}
+/* طاولة لعب: لباد أخضر، خشب جوز، نحاس */
+:root{color-scheme:dark;--felt:#0c2a23;--felt2:#123a30;--ivory:#f6efdf;--soft:#c3d3c8;--brass:#e5b65a;--ink:#24180a}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;min-height:100dvh;background:linear-gradient(var(--sky2),var(--sky) 248px,var(--sea) 248px,#0c7489 60%,var(--deep)) no-repeat;color:#fff;font:700 18px/1.5 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration:none}a:focus-visible{outline:4px solid var(--gold);outline-offset:6px;border-radius:18px}
-h1,h2,.go{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;margin:0;line-height:1.1}
-/* السماء */
-header{position:relative;height:250px;overflow:hidden;color:var(--ink);text-align:center;padding-top:30px}
-h1{font-size:clamp(50px,8vw,84px);position:relative}header p{margin:0;font-size:20px;position:relative;font-weight:800}
-.sun{position:absolute;inset-inline-start:50%;bottom:-95px;width:250px;height:250px;margin-inline-start:-125px;border-radius:50%;background:#ffe9ad;box-shadow:0 0 0 34px #ffe9ad55,0 0 0 74px #ffe9ad33;animation:sun 7s ease-in-out infinite;clip-path:inset(-80px -80px 102px)}
-.bird{position:absolute;width:40px;top:150px;animation:fly 26s linear infinite}.bird path{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;animation:flap .7s ease-in-out infinite alternate}.bird.b{top:176px;width:30px;animation-delay:-9s;animation-duration:32s}.bird.c{top:166px;width:26px;animation-delay:-18s;animation-duration:38s}
-.cl{position:absolute;overflow:visible;width:190px;opacity:.75;animation:fly 90s linear infinite}.cl.b{top:150px;width:130px;animation-delay:-50s}.cl.a{top:120px;animation-delay:-20s}
-/* الموج */
-.wv{position:absolute;inset:auto 0 0;height:34px;background-repeat:repeat-x;background-size:240px 34px;animation:wv 9s linear infinite;pointer-events:none}
-.wv.f{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 34'%3E%3Cpath d='M0 14c30-16 50-16 80 0s50 16 80 0 50-16 80 0v20H0z' fill='%23149aa8'/%3E%3Cpath d='M0 14c30-16 50-16 80 0s50 16 80 0 50-16 80 0' fill='none' stroke='%23e9fffb' stroke-width='3'/%3E%3C/svg%3E")}
-header::after{content:'';position:absolute;inset:auto 0 0;height:4px;background:var(--sea)}
-header .wv{height:30px;background-size:200px 30px}
-/* المرسى */
-main{max-width:1180px;margin:0 auto;padding:0 18px 26px}
-.res{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;background:var(--sail);color:var(--ink);border-radius:18px;padding:12px 20px;margin:14px auto 0;max-width:640px;font-weight:800}.res .go{background:#1b8a4b;color:#fff;border-radius:12px;padding:10px 24px;font-size:23px}
-.big{display:grid;grid-template-columns:1.15fr 1fr;gap:10px 34px;align-items:end;margin-top:4px}
-.small{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:22px}
-.g{display:block;text-align:center;position:relative;-webkit-tap-highlight-color:transparent}
-.g svg{display:block;width:100%;height:auto;overflow:visible}
-.g .art{display:block;position:relative;transition:transform .3s}.g:hover .art{transform:translateY(-8px)}
-.g h2{font-size:clamp(27px,3vw,36px);text-shadow:0 3px 0 #06384a}.big h2{font-size:clamp(38px,5vw,58px)}
-.g p{margin:2px auto 0;max-width:44ch;color:#eafcfa;font-weight:700;line-height:1.45}.small p{font-size:16px}
-.big .go{display:inline-block;margin-top:10px;background:linear-gradient(#ffdc6b,#f7a81c);color:#4a2405;border-radius:16px;padding:9px 38px;font-size:28px;box-shadow:0 6px 0 #a35c08}
-.g:active .go{transform:translateY(4px);box-shadow:0 2px 0 #a35c08}
-/* الحركة */
-.bob{animation:bob 4.6s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
-.small .g:nth-child(2) .bob{animation-delay:-1.3s}.small .g:nth-child(3) .bob{animation-delay:-2.5s}.small .g:nth-child(4) .bob{animation-delay:-3.6s}
-.o{transform-box:fill-box}.fl{transform-origin:0 50%;animation:flag 1.5s ease-in-out infinite alternate}.fl.r{transform-origin:100% 50%;animation-delay:-.7s}
-.rip{transform-origin:50% 50%;animation:rip 4s ease-out infinite}.rip.b{animation-delay:-2s}
-.ham{transform-box:view-box;transform-origin:292px 196px;animation:ham 2.4s cubic-bezier(.6,0,.4,1) infinite}
-.hit{transform-box:fill-box;transform-origin:50% 100%;animation:hit 2.4s infinite}
-.pad{animation:pad 2.4s ease-in-out infinite;transform-box:fill-box}.pad.b{animation-delay:-1.2s}
-.n i,.n text{opacity:0;animation:nn 9.6s infinite}.n :nth-child(2){animation-delay:2.4s}.n :nth-child(3){animation-delay:4.8s}.n :nth-child(4){animation-delay:7.2s}
-.lt text{opacity:0;animation:lt 10s infinite}.lt :nth-child(2){animation-delay:2s}.lt :nth-child(3){animation-delay:4s}.lt :nth-child(4){animation-delay:6s}.lt :nth-child(5){animation-delay:8s}
-.spin{animation:spin 11s linear infinite}.pin{animation:pin 2.2s ease-in-out infinite;transform-box:fill-box}
-.ball{animation:ball 1.5s cubic-bezier(.3,0,.7,1) infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
-.sh{animation:sh 9s steps(1) infinite}
-.eye{animation:eye 4.5s ease-in-out infinite;transform-box:fill-box}.hl{animation:hl 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}.hl.b{animation-delay:-1.2s}
-/* السفينة تمشي لما تختارها */
-.out .g{transition:opacity .3s}.out .g:not(.sel){opacity:.25}.sel .art{animation:sail .55s ease-in forwards}
-footer{display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:center;align-items:center;margin-top:34px;padding:18px 0 6px;text-align:center}
-footer a{background:var(--sail);color:var(--ink);border-radius:14px;padding:12px 22px;font-weight:800}footer p{margin:0;color:#d5f3f3}
-@keyframes sun{50%{transform:translateY(7px) scale(1.02)}}
-@keyframes fly{from{right:-200px}to{right:calc(100% + 60px)}}@keyframes flap{to{transform:scaleY(.35) translateY(10px)}}
-@keyframes wv{to{background-position-x:-240px}}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(7px) rotate(1.8deg)}}
-@keyframes flag{from{transform:skewY(-8deg) scaleX(1)}to{transform:skewY(9deg) scaleX(.86)}}
-@keyframes rip{from{transform:scale(.86);opacity:.8}to{transform:scale(1.14);opacity:0}}
-@keyframes ham{0%,100%{transform:rotate(0)}38%{transform:rotate(34deg)}52%,60%{transform:rotate(-8deg)}70%{transform:rotate(0)}}
-@keyframes hit{0%,48%{opacity:0;transform:scale(.4)}54%{opacity:1;transform:scale(1)}72%,100%{opacity:0;transform:scale(1.3)}}
-@keyframes pad{0%,100%{transform:translateY(16px) rotate(-5deg)}45%{transform:translateY(-10px) rotate(6deg)}}
-@keyframes nn{0%,22%{opacity:1}25%,100%{opacity:0}}@keyframes lt{0%,17%{opacity:1}20%,100%{opacity:0}}
-@keyframes spin{to{transform:translateX(-120px)}}@keyframes pin{0%,100%{transform:translateY(-9px)}50%{transform:translateY(0)}}
-@keyframes ball{from{transform:translateY(0) rotate(0)}to{transform:translateY(-52px) rotate(200deg)}}
-@keyframes sh{0%{fill:#1f6fe5}20%{fill:#e23a2c}40%{fill:#1b8a4b}60%{fill:#f2b705}80%{fill:#5b2a86}}
-@keyframes eye{0%,40%,100%{transform:translateX(-5px)}50%,90%{transform:translateX(5px)}}
-@keyframes hl{from{transform:rotate(-16deg)}to{transform:rotate(18deg)}}
-@keyframes sail{to{transform:translate(-60px,-26px) rotate(-7deg) scale(1.08);opacity:.15}}
-@media(max-width:860px){.small{gap:12px}.small p{font-size:15px}}
-@media(max-width:620px){.small{grid-template-columns:1fr 1fr;gap:26px 14px}.bird{top:120px}.bird.b{top:138px}.bird.c{top:130px}.cl.a{top:100px;width:130px}.cl.b{top:116px;width:100px}header{height:210px;padding-top:22px}body{background:linear-gradient(var(--sky2),var(--sky) 208px,var(--sea) 208px,#0c7489 60%,var(--deep)) no-repeat}header p{font-size:17px;padding:0 20px}.big{grid-template-columns:1fr;gap:34px}.big .art{max-width:400px;margin:0 auto}.sun{width:200px;height:200px;margin-inline-start:-100px}footer{margin-top:28px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.n :first-child,.lt :first-child{opacity:1}.bird{right:16%}.bird.b{right:24%}.bird.c{right:76%}.cl.a{right:4%}.cl.b{right:72%}.hit{opacity:0}}
+body{margin:0;background:var(--felt);color:var(--ivory);font:400 17px/1.7 "Readex Pro","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid var(--brass);outline-offset:4px}
+h1,h2{margin:0;font-weight:700;line-height:1.3;text-wrap:balance}p{margin:0}
+.w{max-width:1280px;margin:0 auto;padding-inline:28px}
+.top{position:absolute;inset:0 0 auto;z-index:2}.top .w{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px}
+.top b{font-size:23px;font-weight:700}.top a{border:1px solid #f6efdf66;border-radius:8px;padding:9px 18px;font-weight:500;font-size:15px;background:#0c2a2399}.top a:hover{background:var(--ivory);color:var(--ink)}
+/* اللعبة الرئيسية */
+.hero{position:relative;display:block;height:min(74vh,700px);min-height:470px;overflow:hidden;background:#143f34}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 8%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#0c2a23e6,#0c2a2380 30%,#0c2a2300 52%),linear-gradient(0deg,var(--felt),#0c2a2300 24%)}
+.hero .w{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;padding-top:56px}
+.hero h1{font-size:clamp(44px,5.6vw,76px)}.hero p{max-width:26ch;font-size:19px;color:#e2eadf}
+.go{display:inline-block;background:var(--brass);color:var(--ink);font-weight:600;font-size:19px;border-radius:10px;padding:13px 40px;transition:background .2s}a:hover>.go,a:hover .go,.go:hover{background:#f4cd7d}
+.res{background:var(--ivory);color:var(--ink)}.res .w{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;padding-block:12px;font-weight:500}.res .go{padding:9px 26px;font-size:16px}
+/* بقية الألعاب */
+main{padding-block:26px 44px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.g{grid-column:span 2;position:relative;display:flex;flex-direction:column;background:var(--felt2);border-radius:14px;overflow:hidden}
+.g.m{grid-column:span 3}
+.g .v{display:block;aspect-ratio:4/3;overflow:hidden;background:#143f34}.g.m .v{aspect-ratio:16/10}
+.g.m video{object-position:50% 12%}.g video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.g:hover video{transform:scale(1.045)}}
+.g .t{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px 19px;flex:1}
+.g h2{font-size:25px}.g p{color:var(--soft);font-size:16px;line-height:1.6}
+.g i{flex:none;font-style:normal;font-weight:600;font-size:16px;border:1.5px solid var(--brass);color:var(--brass);border-radius:9px;padding:8px 20px;transition:.2s}.g:hover i{background:var(--brass);color:var(--ink)}
+footer{border-top:1px solid #f6efdf22;color:var(--soft);font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:18px 26px}
+footer button{font:inherit;color:inherit;background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:860px){.g,.g.m{grid-column:span 3}.g .t{display:block}.g i{display:block;text-align:center;margin-top:12px}.g.m .v{aspect-ratio:4/3}.grid{gap:14px}.g:last-child{grid-column:1/-1}.g:last-child .v{aspect-ratio:16/9}.g:last-child video{object-position:50% 45%}}
+@media(max-width:620px){.w{padding-inline:16px}.top .w{padding-block:13px}.top b{font-size:20px}.top a{font-size:14px;padding:8px 12px}
+ .hero{height:auto;min-height:0;background:var(--felt)}.hero video{position:static;height:auto;aspect-ratio:1/1;object-position:13% 50%}.hero::after{inset:0;background:linear-gradient(0deg,var(--felt) 36%,#0c2a2300 62%),linear-gradient(180deg,#0c2a23b0,#0c2a2300 22%)}
+ .hero .w{height:auto;margin-top:-78px;padding-top:0;gap:10px;padding-bottom:14px}.hero h1{font-size:44px}.hero p{font-size:17px;max-width:none}.hero .go{width:100%;text-align:center}
+ .g .t{padding:12px 12px 14px}.g h2{font-size:20px}.g p{font-size:14px;line-height:1.55}.g i{font-size:15px;padding:7px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="sun"></div>
-  <svg class="cl a" viewBox="0 0 190 60" aria-hidden="true"><path d="M20 56a20 20 0 0 1 4-39 32 32 0 0 1 58-6 26 26 0 0 1 44 8 19 19 0 0 1 40 37z" fill="#fff3e0"/></svg>
-  <svg class="cl b" viewBox="0 0 190 60" aria-hidden="true"><path d="M20 56a20 20 0 0 1 4-39 32 32 0 0 1 58-6 26 26 0 0 1 44 8 19 19 0 0 1 40 37z" fill="#fff3e0"/></svg>
-  <svg class="bird" viewBox="0 0 44 24" aria-hidden="true"><path d="M3 8q10-7 19 8q9-15 19-8"/></svg><svg class="bird b" viewBox="0 0 44 24" aria-hidden="true"><path d="M3 8q10-7 19 8q9-15 19-8"/></svg><svg class="bird c" viewBox="0 0 44 24" aria-hidden="true"><path d="M3 8q10-7 19 8q9-15 19-8"/></svg>
-  <h1>ألعاب القعدة</h1>
-  <p>فريقين وشاشة وحدة، اختاروا لعبتكم</p>
-  <div class="wv f"></div>
-</header>
-<main>
-  <div class="res" id="res" hidden><span id="resT"></span><a class="go" href="game.html#resume">أكمل اللعبة</a></div>
-  <nav aria-label="قائمة الألعاب">
-  <div class="big">
-    <a class="g" href="game.html#jazr"><span class="art"><svg viewBox="0 0 480 310" aria-hidden="true">
-      <g fill="none" stroke="#c9f7f1" stroke-width="4"><ellipse class="o rip" cx="240" cy="246" rx="200" ry="44"/><ellipse class="o rip b" cx="240" cy="246" rx="200" ry="44"/></g>
-      <ellipse cx="240" cy="246" rx="186" ry="40" fill="#f2cf8d"/><path d="M62 236c20-46 90-62 178-62s158 16 178 62c-30 22-100 32-178 32S92 258 62 236z" fill="#6fbf4a"/><path d="M62 236c30 22 100 32 178 32s148-10 178-32c-2 24-76 46-178 46S64 260 62 236z" fill="#9a5b2c"/>
-      <g fill="#e8dcc4"><path d="M150 216v-76h16v12h14v-12h16v12h88v-12h16v12h14v-12h16v76z"/><path d="M206 160V84h14v12h13V84h14v12h13V84h14v76z" fill="#f6ecd6"/></g>
-      <path d="M136 142l22-44 22 44zM300 142l22-44 22 44zM200 86l40-58 40 58z" fill="#3f5d8c"/><path d="M222 216v-26a18 18 0 0 1 36 0v26z" fill="#4a2410"/><path d="M232 118a8 8 0 0 1 16 0v18h-16zM164 166h10v18h-10zM306 166h10v18h-10z" fill="#4a2410"/>
-      <g stroke="#4a2410" stroke-width="4"><path d="M240 30V2M158 100V68M322 100V68"/></g>
-      <path class="o fl" d="M242 3l42 11-42 12z" fill="#ffc633"/><path class="o fl r" d="M156 69l-38 10 38 11z" fill="#1f6fe5"/><path class="o fl" d="M324 69l38 10-38 11z" fill="#e23a2c"/>
-      <g fill="#2f8f3c"><path d="M92 176q-22-10-28 8 16-8 28-2-16 2-16 18 10-12 20-12 2 12 14 16-2-16-10-20 12-4 20 4-4-18-22-14z"/><path d="M392 182q-20-10-26 8 14-8 26-2-14 2-14 18 10-12 18-12 2 12 14 16-2-16-10-20 12-4 18 4-2-18-20-14z"/></g><path d="M95 188q6 24 0 46M395 194q-6 20 0 42" fill="none" stroke="#7a4420" stroke-width="7" stroke-linecap="round"/>
-      <g class="bob"><path d="M26 284h62l-10 18H38z" fill="#1f6fe5"/><path d="M56 282v-44l30 40z" fill="#fff3d9"/><path d="M52 282v-34l-20 30z" fill="#d9ecff"/></g>
-      <g class="bob" style="animation-delay:-2s"><path d="M392 284h62l-12 18h-38z" fill="#e23a2c"/><path d="M424 282v-44l-30 40z" fill="#fff3d9"/><path d="M428 282v-34l20 30z" fill="#ffe0dc"/></g>
-    </svg></span><h2>حرب الجزر</h2><p>ثلاثون جزيرة وقلعة في النص، والسؤال هو اللي يرفع رايتك.</p><span class="go">العبوا</span></a>
-    <a class="g" href="game.html#mazad"><span class="art"><svg viewBox="0 0 420 310" aria-hidden="true">
-      <g fill="none" stroke="#c9f7f1" stroke-width="4"><ellipse class="o rip" cx="210" cy="250" rx="176" ry="40"/><ellipse class="o rip b" cx="210" cy="250" rx="176" ry="40"/></g>
-      <ellipse cx="210" cy="250" rx="164" ry="37" fill="#f2cf8d"/><path d="M58 240c18-26 78-36 152-36s134 10 152 36c-26 18-86 28-152 28S84 258 58 240z" fill="#f7dfa8"/><path d="M58 240c26 18 86 28 152 28s126-10 152-28c-2 22-64 42-152 42S60 262 58 240z" fill="#9a5b2c"/>
-      <path d="M118 128h128l10 104H108z" fill="#6a3417"/><path d="M108 112h148v20H108z" fill="#8f4d22"/><path d="M128 144h108l7 74H121z" fill="#8f4d22"/>
-      <g class="n" font-family="Lalezar,sans-serif" font-size="66" text-anchor="middle" fill="#ffc633"><text x="182" y="204">3</text><text x="182" y="204">5</text><text x="182" y="204">7</text><text x="182" y="204">10</text></g>
-      <path d="M254 200h70l6 22h-82z" fill="#4a2410"/>
-      <path class="hit" d="M288 190l-34-22M288 184V150M292 188l30-26M280 192l-42-6M298 192l38-10" fill="none" stroke="#ffc633" stroke-width="7" stroke-linecap="round"/>
-      <g class="ham"><path d="M296 176l74-62" stroke="#8f4d22" stroke-width="13" stroke-linecap="round"/><g transform="rotate(50 290 180)"><rect x="258" y="160" width="62" height="38" rx="7" fill="#c77a35"/><rect x="250" y="154" width="14" height="50" rx="6" fill="#ffc633"/><rect x="314" y="154" width="14" height="50" rx="6" fill="#ffc633"/></g></g>
-      <g class="pad"><path d="M62 236v-70" stroke="#6a3417" stroke-width="9" stroke-linecap="round"/><circle cx="62" cy="136" r="36" fill="#1f6fe5" stroke="#fff3d9" stroke-width="6"/><path d="M48 136l10 11 18-21" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <g class="pad b"><path d="M372 250v-50" stroke="#6a3417" stroke-width="9" stroke-linecap="round"/><circle cx="372" cy="172" r="32" fill="#e23a2c" stroke="#fff3d9" stroke-width="6"/><path d="M372 157v30M357 172h30" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>
-    </svg></span><h2>المزايدات</h2><p>زايدوا على عدد الإجابات، واللي يكمّلها كلها ياخذ النقاط.</p><span class="go">العبوا</span></a>
-  </div>
-  <div class="small" id="sm"></div>
-  </nav>
-  <footer><a href="join.html">أنا قائد فريق ومعي كود</a><p>تطوير وبرمجة: سلطان القميشي</p></footer>
-</main>
+<header class="top"><div class="w"><b>ألعاب القعدة</b><a href="join.html" id="jn">عندي كود قائد</a></div></header>
+<a class="hero" href="game.html#jazr"><video src="v-jazr.mp4" poster="v-jazr.jpg" muted loop playsinline autoplay aria-hidden="true" tabindex="-1"></video><div class="w"><h1>حرب الجزر</h1><p>ثلاثون جزيرة وقلعة في النص. جاوب، ارفع رايتك، واقتحم القلعة.</p><span class="go">ابدأ اللعب</span></div></a>
+<div class="res" id="res" hidden><div class="w"><span id="resT"></span><a class="go" href="game.html#resume">أكمل اللعبة</a></div></div>
+<main class="w"><nav class="grid" id="gr" aria-label="بقية الألعاب"></nav></main>
+<footer><div class="w"><span>تطوير وبرمجة: سلطان القميشي</span><button type="button" id="mo">إيقاف الحركة</button></div></footer>
 <script src="net.js"></script>
 <script>
-{const $=s=>document.querySelector(s);
-const ship=(a,top='',c='#e23a2c')=>`<svg viewBox="0 0 260 290" aria-hidden="true"><g fill="none" stroke="#c9f7f1" stroke-width="4"><ellipse class="o rip" cx="130" cy="268" rx="106" ry="18"/></g><g class="bob"><path d="M130 236V10" stroke="#4a2410" stroke-width="8" stroke-linecap="round"/><path class="o fl" d="M133 12l40 10-40 12z" fill="${c}"/><path d="M34 196Q22 92 128 34q100 50 98 162-96 22-192 0z" fill="#fff3d9" stroke="#e0bd84" stroke-width="5" stroke-linejoin="round"/>${a}<path d="M14 222q116 26 232-4-10 50-46 54H66q-38-4-52-50z" fill="#6a3417"/><path d="M14 222q116 26 232-4l-4 15q-110 26-222 3z" fill="#ffc633"/>${top}</g></svg>`;
-const mime=ship(`<circle cx="130" cy="138" r="46" fill="#ffc98a"/><path d="M84 132a46 46 0 0 1 92 0q-46-34-92 0z" fill="#4a2410"/><g class="eye"><circle cx="113" cy="137" r="7" fill="#3a1c10"/><circle cx="147" cy="137" r="7" fill="#3a1c10"/></g><rect x="106" y="153" width="48" height="17" rx="8" fill="#e23a2c"/><path d="M114 161h32" stroke="#fff" stroke-width="4" stroke-dasharray="5 5"/><g class="hl"><path d="M62 196v-30" stroke="#ffc98a" stroke-width="15" stroke-linecap="round"/><path d="M53 164v-16M62 160v-19M71 164v-15" stroke="#ffc98a" stroke-width="7" stroke-linecap="round"/></g><g class="hl b"><path d="M198 196v-30" stroke="#ffc98a" stroke-width="15" stroke-linecap="round"/><path d="M189 164v-16M198 160v-19M207 164v-15" stroke="#ffc98a" stroke-width="7" stroke-linecap="round"/></g>`);
-const club=ship(`<path class="sh" d="M98 92l-36 22 14 28 16-8v62h76v-62l16 8 14-28-36-22q-32 20-64 0z" fill="#1f6fe5" stroke="#3a1c10" stroke-width="4" stroke-linejoin="round"/><text x="130" y="174" font-family="Lalezar,sans-serif" font-size="62" text-anchor="middle" fill="#fff">؟</text>`,`<g class="ball"><circle cx="214" cy="200" r="21" fill="#fff" stroke="#3a1c10" stroke-width="4"/><path d="M214 190l10 7-4 11h-12l-4-11zM214 190v-10M224 197l10-4M220 208l6 10M208 208l-6 10M204 197l-10-4" fill="#3a1c10" stroke="#3a1c10" stroke-width="3"/></g>`,'#1f6fe5');
-const land='<path d="M4 96q14-20 30-12t22-2q8 14-6 24t-10 30q-14 4-18-14T4 96zM66 84q20-10 36 0 14 2 8 16t-20 8-4 26q-14 2-16-18T66 84zM84 152q14-6 22 4t-8 14-14-18z" fill="#6fbf4a"/>';
-const maps=ship(`<clipPath id="gl"><circle cx="130" cy="134" r="56"/></clipPath><circle cx="130" cy="134" r="56" fill="#1f9fd0"/><g clip-path="url(#gl)"><g class="spin"><g transform="translate(74 8)">${land}</g><g transform="translate(194 8)">${land}</g></g></g><path d="M130 78a56 56 0 0 1 0 112 74 74 0 0 0 0-112z" fill="#0003"/><circle cx="130" cy="134" r="56" fill="none" stroke="#3a1c10" stroke-width="5"/><path class="pin" d="M150 134q-20-26-20-38a20 20 0 0 1 40 0q0 12-20 38zm0-46a8 8 0 1 0 .1 0z" fill="#e23a2c" stroke="#fff" stroke-width="3" fill-rule="evenodd"/>`,'','#1b8a4b');
-const lang=ship(`<path d="M76 84h108a14 14 0 0 1 14 14v66a14 14 0 0 1-14 14h-58l-26 22v-22H76a14 14 0 0 1-14-14V98a14 14 0 0 1 14-14z" fill="#5b2a86"/><g class="lt" font-size="66" font-weight="800" text-anchor="middle" fill="#fff" font-family="Tajawal,'Segoe UI','Noto Sans CJK JP',system-ui,sans-serif"><text x="130" y="154">ض</text><text x="130" y="154">Ñ</text><text x="130" y="154">あ</text><text x="130" y="154">Я</text><text x="130" y="154">한</text></g>`,'','#5b2a86');
-$('#sm').innerHTML=[['mime','ولا كلمة','مثّل الكلمة لفريقك بدون ما تنطق.',mime],['club','خمّن النادي','لاعبون ومباريات، واعرف النادي.',club],['maps','الخرائط','دول العالم ومناطق السعودية على الخريطة.',maps],['lang','لغات العالم','يطلع لك نص، قل وش لغته.',lang]].map(([k,n,d,a])=>`<a class="g" href="game.html#only-${k}"><span class="art">${a}</span><h2>${n}</h2><p>${d}</p></a>`).join('');
+{const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+$('#gr').innerHTML=[['mazad','mazad','المزايدات','زايدوا على عدد الإجابات، واللي يكمّلها ياخذ النقاط.',1],['only-club','club','خمّن النادي','لاعبون ومباريات، واعرف النادي.',1],['only-mime','mime','ولا كلمة','مثّل الكلمة لفريقك بدون ما تنطق.'],['only-maps','maps','الخرائط','دول العالم ومناطق السعودية.'],['only-lang','lang','لغات العالم','يطلع لك نص، قل وش لغته.']].map(([h,v,n,d,m])=>`<a class="g${m?' m':''}" href="game.html#${h}"><span class="v"><video src="v-${v}.mp4" poster="v-${v}.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video></span><span class="t"><span><h2>${n}</h2><p>${d}</p></span><i>العب</i></span></a>`).join('');
+/* المقاطع تشتغل وقت ظهورها فقط، وتحترم إعداد تقليل الحركة */
+let on=!matchMedia('(prefers-reduced-motion:reduce)').matches;try{const k=localStorage.getItem('jz-motion');if(k)on=k==='1'}catch(e){}
+const vis=new Set(),run=v=>{v.muted=true;if(on&&vis.has(v)&&!document.hidden){const p=v.play();if(p)p.catch(()=>{})}else v.pause()};
+const io=new IntersectionObserver(L=>{for(const e of L){e.isIntersecting?vis.add(e.target):vis.delete(e.target);run(e.target)}},{threshold:.15});all('video').forEach(v=>io.observe(v));
+const mo=()=>{$('#mo').textContent=on?'إيقاف الحركة':'تشغيل الحركة';all('video').forEach(run)};mo();
+$('#mo').addEventListener('click',()=>{on=!on;try{localStorage.setItem('jz-motion',on?'1':'0')}catch(e){}mo()});document.addEventListener('visibilitychange',()=>all('video').forEach(run));
 /* نسخة Claude ما تقدر تتصل بالجوالات، فالانضمام دايم من رابط قيت هب */
-if(!/github\.io$|^127\.|^localhost$/.test(location.hostname))$('footer a').href='https://sthanks42.github.io/harb-aljuzur/join.html';
+if(!/github\.io$|^127\.|^localhost$/.test(location.hostname))$('#jn').href='https://sthanks42.github.io/harb-aljuzur/join.html';
 /* لعبة ما كملت على هذا الجهاز */
-const rs=()=>{let d=null;try{d=JSON.parse(localStorage.getItem('jz-save')||'null')}catch(e){}const ok=d&&d.G&&Array.isArray(d.names)&&Date.now()-d.at<14*864e5;$('#res').hidden=!ok;if(ok)$('#resT').textContent=`عندكم لعبة ما كملت: ${d.names[0]} ضد ${d.names[1]}`};rs();
-/* السفينة تبحر ثم تنفتح اللعبة */
-const calm=matchMedia('(prefers-reduced-motion:reduce)');
-document.addEventListener('click',e=>{const a=e.target.closest('a.g');if(!a||calm.matches||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();document.body.classList.add('out');a.classList.add('sel');setTimeout(()=>{location.href=a.getAttribute('href')},480)});
-addEventListener('pageshow',()=>{document.body.classList.remove('out');for(const x of document.querySelectorAll('.sel'))x.classList.remove('sel');rs()});
+const rs=()=>{let d=null;try{d=JSON.parse(localStorage.getItem('jz-save')||'null')}catch(e){}const ok=d&&d.G&&Array.isArray(d.names)&&Date.now()-d.at<14*864e5;$('#res').hidden=!ok;if(ok)$('#resT').textContent=`عندكم لعبة ما كملت: ${d.names[0]} ضد ${d.names[1]}`};rs();addEventListener('pageshow',rs);
 /* الروابط القديمة للعبة تبقى شغالة */
 if(/^#(mazad|jazr|resume|only-\w+)$/.test(location.hash))location.replace('game.html'+location.hash);
 if(window.JZNet&&JZNet.presence)JZNet.presence(()=>({p:'الصفحة الرئيسية',d:Math.min(innerWidth,innerHeight)<620?'phone':'pc'}))}
