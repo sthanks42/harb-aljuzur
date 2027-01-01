@@ -1,6 +1,6 @@
 /* قناة بسيطة بين شاشة اللعبة وجوالات القادة: رسائل مشفّرة عبر عدة خوادم MQTT عامة في نفس الوقت */
 (function(){
-const URLS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const URLS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://broker-cn.emqx.io:8084/mqtt'];
 const enc=new TextEncoder(),dec=new TextDecoder();
 const urls=()=>{try{const x=JSON.parse(localStorage.getItem('jz-brokers')||'null');if(Array.isArray(x)&&x.length)return x}catch(e){}return URLS};
 const rid=()=>[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join('');

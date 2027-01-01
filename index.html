@@ -1441,12 +1441,13 @@ function ansOk(v,a,q){v=String(v||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨�
  const nw=s=>s.replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[ؤئ]/g,'ي').split(/\s+/);
  if(/^[\d.,٫]+$/.test(a)){const m=v.match(/\d+(\.\d+)?/);if(m)return +m[0]===+a.replace(/,/g,'');const w=nw(v).map(x=>x.replace(/^و(?=.{3})/,'')).filter(x=>x in NUMW);if(!w.length)return false;let n=0;for(const x of w){const k=NUMW[x];if(k>=100&&n&&n<100)n*=k;else n+=k}return n===+a}
  /* النتائج والسنوات داخل الإجابة لازم تطابق */const dg=s=>(s.match(/\d+/g)||[]).sort().join();if(/\d/.test(a)&&dg(a)!==dg(v))return false;
+ /* حرف مفرد مختلف (فيتامين ج / د، فصيلة A / O) يعني خطأ */const l1=s=>(s.replace(/[()]/g,' ').split(/\s+/).filter(x=>x.length===1&&/[A-Za-z\u0621-\u064A]/.test(x)).join());if(l1(a)&&l1(a)!==l1(v))return false;
  const AK={عمر:'عمر بن الخطاب',علي:'علي بن أبي طالب',عثمان:'عثمان بن عفان',ابوبكر:'أبو بكر الصديق'};{const k=bnorm(v);if(AK[k]&&bnorm(AK[k])===bnorm(a))return true}
  if(/^ما اسم هذه اللغة/.test(q||'')){const z=s=>bnorm(s.replace(/\(.*/,'').replace(/^\s*(ال)?لغ[ةه]\s+/,'').trim()).replace(/(يه|ي|ا)$/,'');const x=z(v),y=z(a);return x===y&&x.length>2||(x.length>=5&&y.length>=5&&lev(x,y)<=1)}
  const core=s=>{const w=nw(s.replace(/عبد\s+ال/g,'عبدال')).filter((x,i,z)=>!(SKIPW.test(x)&&z.length>1));return pnorm(w.join(' '))||pnorm(s)};
  const alts=[a,a.replace(/\([^)]*\)/g,' '),...[...a.matchAll(/\(([^)]*)\)/g)].map(m=>m[1]),...a.split(/\s+أو\s+|\s*\/\s*|\s*=\s*/)].map(x=>x.trim()).filter(x=>x.length>1);
  const x=core(v);if(!x)return false;
- for(const z of alts){const y=core(z);if(!y)continue;if(x===y||pnorm(v)===pnorm(z))return true;const d=lev(x,y),n=Math.min(x.length,y.length);if((n>=4&&d<=1&&(y.length>4||x[0]===y[0]))||(n>=8&&d<=2))return true;
+ for(const z of alts){const y=core(z);if(!y)continue;if(x===y||pnorm(v)===pnorm(z))return true;const d=lev(x,y),n=Math.min(x.length,y.length);if((n>=4&&d<=1&&(y.length>4||x[0]===y[0]))||(n>=13&&d<=2))return true;
   /* كتب زيادة على الاسم الصحيح */if(y.length>=4&&x.includes(y)&&x.length<=y.length*2.2)return true;
   /* كتب أغلب الاسم */if(x.length>=5&&y.includes(x)&&x.length>=y.length*.7)return true}
  return false}
