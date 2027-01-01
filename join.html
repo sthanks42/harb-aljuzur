@@ -122,6 +122,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 async function keep(){try{if(navigator.wakeLock&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&code){keep();if(ch)send({t:V?'ping':'hi',take:took})}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(/^\d{6}$/.test(h))enter(h)});
+JZNet.presence(()=>({p:V?'قائد فريق':'صفحة الانضمام',d:'phone'}));
 const h=location.hash.slice(1),sv=ls.g('jz-join');if(/^\d{6}$/.test(h)){$('#code').value=h;enter(h);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}else if(sv){$('#code').value=sv;enter(sv,1)}
 })();
 </script>

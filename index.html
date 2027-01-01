@@ -597,6 +597,7 @@ body.phone .qb{padding:4px 12px}body.phone #qText,body.phone #qText.lng{font-siz
 <script src="qs35.js"></script>
 <script src="qs36.js"></script>
 <script src="qs37.js"></script>
+<script src="qs38.js"></script>
 <script src="net.js"></script>
 <script src="snd.js"></script>
 <script src="qr.js"></script>
@@ -1073,7 +1074,7 @@ function pickQ(cat){if(cat==='mime')return pickMime();const pool=QS[cat];let l=A
  /* لا نجيب في نفس المسابقة سؤالاً جوابه مرّ قبل قليل */
  const rc=G.rc||(G.rc=[]);let it;for(let n=0;n<30;n++){it=free[Math.floor(Math.random()*free.length)];const a=cat==='maps'?it[1]:it[1],q=cat==='maps'?'':it[0];if(!rc.some(r=>r===a||(r.length>3&&q.includes(r))))break}
  rc.push(it[1]);l.push(qKey(sKey(it)));SEEN[cat]=l;try{localStorage.setItem('jz-seen',JSON.stringify(SEEN))}catch(e){}
- if(cat==='maps'){const cap=Math.random()<.3&&it[1]!==it[2];return cap?{q:'ما عاصمة الدولة المحددة باللون الأحمر؟',a:it[2],h:'الدولة: '+it[1],map:it[0],mt:2,lbl:it[1]+'\nعاصمتها '+it[2]}:{q:'ما اسم الدولة المحددة باللون الأحمر على الخريطة؟',a:it[1],h:'عاصمتها: '+it[2],map:it[0],mt:1,lbl:it[1]}}
+ if(cat==='maps'){if(it[3])return {q:'ما عملة الدولة المحددة باللون الأحمر؟',a:it[3],h:'الدولة: '+it[1],map:it[0],mt:3,lbl:it[1]+'\nعملتها '+it[3]};const cap=Math.random()<.3&&it[1]!==it[2];return cap?{q:'ما عاصمة الدولة المحددة باللون الأحمر؟',a:it[2],h:'الدولة: '+it[1],map:it[0],mt:2,lbl:it[1]+'\nعاصمتها '+it[2]}:{q:'ما اسم الدولة المحددة باللون الأحمر على الخريطة؟',a:it[1],h:'عاصمتها: '+it[2],map:it[0],mt:1,lbl:it[1]}}
  return it[5]?{q:it[0],a:it[1],h:it[2],ex:it[3],tg:it[4],sa:it[5],map:'SA'}:{q:it[0],a:it[1],h:it[2],ex:it[3],tg:it[4]}}
 /* الحرف الأول كما يظهر في «أول حرف» (الهمزات تعتبر ألفاً) */
 const fch=s=>{const c=[...String(s).trim()][0]||'';return 'أإآٱ'.includes(c)?'ا':c==='ة'?'ه':c};
@@ -1188,7 +1189,7 @@ function startTimer(){clearInterval(timer);if(!cur||cur.done)return;const bar=$(
   if(!left){clearInterval(timer);bar.classList.add('flash');cur.msg='انتهى الوقت!';$('#msg').textContent=cur.msg;sndBuzz();if(rmUse())setTimeout(()=>cur&&!cur.done&&rmReveal(),900)}},200)}
 function useHelp(k){const h=G.teams[cur.team];if(!h[k]||cur.used[k]||(k==='mc'&&cur.used.fl)||(k==='fl'&&cur.used.mc))return;h[k]--;tone(660,.12,'triangle');
  if(k==='sw'){swapQ(1);return}
- cur.used[k]=1;if(k==='mc')cur.opts=cur.opts||makeOpts();drawQ();render();if(k==='mc'){const o=$('#clue .opts');if(o&&document.body.classList.contains('phone'))o.scrollIntoView({block:'nearest'})}}
+ cur.used[k]=1;if(k==='mc')cur.opts=cur.opts||makeOpts();drawQ();render();if(k==='mc'){const o=$('#clue .opts');if(o)o.scrollIntoView({block:'nearest'})}}
 /* تغيير السؤال: سؤال جديد من نفس القسم، ويبقى الدور لنفس الفريق */
 function swapQ(help){const nq=pickQ(cur.cat);for(const x of ['opts','pickd','ex','tg','map','mt','mime','qr','lbl','mty','lp','mz','sa','rm','qid'])delete cur[x];Object.assign(cur,nq,{used:help?{...cur.used,sw:1}:{...cur.used},rev:0,msg:'',mapDrawn:0});if(cur.mime)cur.qr=null;showQ();toast(cur.mime?'تم تغيير الكلمة':'تم تغيير السؤال')}
 function snap(){hist.push(JSON.stringify(G));if(hist.length>60)hist.shift()}
@@ -1565,7 +1566,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#mapw').classLis
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const el=document.activeElement;if(!G||!el)return;
  if(el.classList&&el.classList.contains('isl')){e.preventDefault();openIsland(+el.dataset.i)}else if(el.id==='castle'){e.preventDefault();openCastle()}});
 G={owner:Array(30).fill(null),cat:Array.from({length:30},(_,i)=>CATS[i%6].k),castle:null,turn:0,used:{},teams:[0,1].map(()=>({first:S.first,fl:S.fl,hint:S.hint,mc:S.mc,sw:S.sw}))};
-render();G=null;resUI();fitBoard(1);
+render();G=null;resUI();fitBoard(1);if(window.JZNet&&JZNet.presence)JZNet.presence(()=>({p:!$('#lock').hidden?'شاشة رمز الدخول':G&&G.on&&!DONE?(G.md==='bid'?'يلعب مزايدات':'يلعب الجزر'):'الصفحة الرئيسية',d:S.dev||(Math.min(innerWidth,innerHeight)<620?'phone':'pc')}));
 }
 </script>
 </body>

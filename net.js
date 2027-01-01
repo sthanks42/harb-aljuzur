@@ -34,5 +34,12 @@ function create(onStat){const subs=new Map(),socks=[];let dead=false;
    const ready=()=>cb({t:'_sub'});subw.add(ready);
    return {async send(o){o=Object.assign({id:rid()},o);const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(o)))),p=new Uint8Array(12+ct.length);p.set(iv);p.set(ct,12);const k=pkt(0x30,[...str(outT),...p]);let n=0;for(const s of socks)if(s.ok){try{s.ws.send(k);n++}catch(e){}}return n},
     leave(){subs.delete(inT);subw.delete(ready)}}}}}
-window.JZNet={create,rid,ok:()=>!!(window.WebSocket&&window.crypto&&crypto.subtle)};
+/* عدد الزوار: كل متصفح يرسل نبضة مجهولة (رقم عشوائي، نوع الجهاز، والصفحة) وصفحة visitors.html تعدّها */
+const PC='زوار-حرب-الجزر';
+function presence(info){if(!(window.WebSocket&&window.crypto&&crypto.subtle))return;if(!/(^|\.)github\.io$|^127\.0\.0\.1$|^localhost$/.test(location.hostname)&&location.protocol!=='file:')return;
+ let v;try{v=localStorage.getItem('jz-vid');if(!v){v=rid();localStorage.setItem('jz-vid',v)}}catch(e){v=rid()}
+ const tab=rid(),t0=Date.now();let ch=null,gone=0;const beat=x=>{if(ch&&(!gone||x))ch.send(Object.assign({t:'v',v,b:tab,s:Math.round((Date.now()-t0)/1000),h:document.hidden?1:0},info(),x||{}))};
+ setTimeout(async()=>{const n=create();ch=await n.join(PC,'p',m=>{if(m.t==='who')setTimeout(()=>beat(),Math.random()*1500);else if(m.t==='_sub')beat()});setInterval(()=>beat(),25000)},1500);
+ document.addEventListener('visibilitychange',()=>beat());addEventListener('pagehide',()=>{gone=1;beat({x:1})});addEventListener('pageshow',()=>{if(gone){gone=0;beat()}})}
+window.JZNet={create,rid,presence,PC,ok:()=>!!(window.WebSocket&&window.crypto&&crypto.subtle)};
 })();
